@@ -27,6 +27,7 @@ const char webpage[] PROGMEM = R"rawliteral(
           <h1>Abluftsteuerungssystem</h1>
           <p>Temperatur: <span id='temperature'></span>°C</p>
           <p>Kamin-Status: <span id='kaminState'></span></p>
+          <p>Spannung: <span id='voltage'></span>V</p>
           <p>Fenster-Status: <span id='windowState'></span></p>
           <p>Abluftsystem: <span id='airsystemState'></span></p>
       </body>
@@ -40,9 +41,10 @@ const char webpage[] PROGMEM = R"rawliteral(
                   var jsonObject = JSON.parse(event.data);
                   console.log(jsonObject);
                   document.getElementById('temperature').innerHTML = jsonObject.temperature.toFixed(2);
+                  document.getElementById('voltage').innerHTML = jsonObject.voltage.toFixed(2);
                   document.getElementById('kaminState').innerHTML = jsonObject.temperature.toFixed(2) > 25 ? 'An' : 'Aus';
                   document.getElementById('windowState').innerHTML = jsonObject.voltage > 0 ? 'Geschlossen ' : 'Offen';
-                  document.getElementById('airsystemState').innerHTML = jsonObject.relayState == 1 ? 'AN' : 'Aus';
+                  document.getElementById('airsystemState').innerHTML = jsonObject.relayState == 1 ? 'An' : 'Aus';
               };
           }
           
